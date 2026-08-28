@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My Didi ❤️</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  min-height:100vh;
+  overflow:hidden;
+  font-family:Arial,sans-serif;
+  background:linear-gradient(135deg,#fff0f6,#ffe0ea,#fff7df);
+  color:#5b2639;
+}
+
+.screen{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  text-align:center;
+}
+
+.card{
+  width:100%;
+  max-width:450px;
+  max-height:90vh;
+  overflow-y:auto;
+  padding:38px 25px;
+  border-radius:32px;
+  background:rgba(255,255,255,.9);
+  box-shadow:0 20px 70px rgba(100,30,60,.18);
+  animation:appear .7s ease;
+}
+
+.card::-webkit-scrollbar{
+  display:none;
+}
+
+.emoji{
+  font-size:80px;
+  animation:float 2s infinite ease-in-out;
+}
+
+h1{
+  font-size:31px;
+  margin:18px 0 12px;
+}
+
+h2{
+  font-size:25px;
+  margin:15px 0;
+}
+
+p{
+  font-size:17px;
+  line-height:1.75;
+  margin:15px 0;
+}
+
+button{
+  border:0;
+  border-radius:50px;
+  padding:15px 27px;
+  color:white;
+  background:linear-gradient(135deg,#e83d73,#ff789b);
+  font-size:17px;
+  font-weight:bold;
+  box-shadow:0 10px 25px rgba(232,61,115,.3);
+  cursor:pointer;
+  margin-top:15px;
+}
+
+button:active{
+  transform:scale(.93);
+}
+
+.hidden{
+  display:none !important;
+}
+
+.small{
+  font-size:13px;
+  opacity:.65;
+  margin-top:20px;
+}
+
+.line{
+  width:70%;
+  border-top:2px dashed #ee8ca7;
+  margin:22px auto;
+}
+
+.bigheart{
+  font-size:100px;
+  animation:heart 1.2s infinite;
+}
+
+.final{
+  font-size:35px;
+  font-weight:bold;
+}
+
+/* floating objects */
+
+.float{
+  position:fixed;
+  bottom:-60px;
+  pointer-events:none;
+  animation:rise linear forwards;
+  z-index:10;
+}
+
+.spark{
+  position:fixed;
+  pointer-events:none;
+  font-size:25px;
+  animation:explode 1.5s ease-out forwards;
+  z-index:20;
+}
+
+@keyframes appear{
+  from{
+    opacity:0;
+    transform:translateY(30px) scale(.96);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+}
+
+@keyframes float{
+  0%,100%{
+    transform:translateY(0) rotate(-3deg);
+  }
+  50%{
+    transform:translateY(-15px) rotate(3deg);
+  }
+}
+
+@keyframes heart{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.18)}
+}
+
+@keyframes rise{
+  from{
+    transform:translateY(0) rotate(0);
+    opacity:0;
+  }
+  15%{
+    opacity:1;
+  }
+  to{
+    transform:translateY(-115vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+@keyframes explode{
+  from{
+    transform:translate(0,0) scale(.2);
+    opacity:1;
+  }
+  to{
+    transform:translate(var(--x),var(--y)) scale(1.5);
+    opacity:0;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- 1 -->
+
+<div class="screen" id="s1">
+
+<div class="card">
+
+<div class="emoji">👀</div>
+
+<h1>Hey Didi...</h1>
+
+<p>
+Ek chhoti si baat bolni thi...
+</p>
+
+<p>
+Lekin directly nahi bolunga 😏
+</p>
+
+<button onclick="next(1)">
+Tap Karo 👆
+</button>
+
+</div>
+
+</div>
+
+
+<!-- 2 -->
+
+<div class="screen hidden" id="s2">
+
+<div class="card">
+
+<div class="emoji">🎀</div>
+
+<h1>Happy Raksha Bandhan Didi! ❤️</h1>
+
+<p>
+Sabse pehle toh...
+</p>
+
+<h2>
+HAPPY RAKHI! 🪢❤️
+</h2>
+
+<p>
+Lekin rukooo...
+<strong>Surprise abhi baaki hai 👀</strong>
+</p>
+
+<button onclick="next(2)">
+Next Surprise ✨
+</button>
+
+</div>
+
+</div>
+
+
+<!-- 3 -->
+
+<div class="screen hidden" id="s3">
+
+<div class="card">
+
+<div class="emoji">🥹</div>
+
+<h1>Ek Secret Bataun?</h1>
+
+<p>
+Tu kabhi mujhe daantti hai...
+</p>
+
+<p>
+Kabhi irritate karti hai...
+</p>
+
+<p>
+Kabhi meri watt bhi laga deti hai 😂
+</p>
+
+<p>
+<strong>
+But honestly... tu mere liye bahut special hai. ❤️
+</strong>
+</p>
+
+<button onclick="next(3)">
+Aage Dekho 👀
+</button>
+
+</div>
+
+</div>
+
+
+<!-- 4 -->
+
+<div class="screen hidden" id="s4">
+
+<div class="card">
+
+<div class="emoji">😂</div>
+
+<h1>Important Announcement 🚨</h1>
+
+<p>
+Officially announce kiya jaata hai ki...
+</p>
+
+<h2>
+Meri Didi mujhe<br>
+PAARESHAAN karne mein<br>
+WORLD CHAMPION hai 🏆😂
+</h2>
+
+<p>
+Lekin koi aur mujhe pareshan kare...
+toh problem ho jayegi 😎
+</p>
+
+<button onclick="next(4)">
+Ek Aur Surprise 🎁
+</button>
+
+</div>
+
+</div>
+
+
+<!-- 5 -->
+
+<div class="screen hidden" id="s5">
+
+<div class="card">
+
+<div class="emoji">🎁</div>
+
+<h1>Gift Mila? 👀</h1>
+
+<p>
+Socha tha ek normal gift dunga...
+</p>
+
+<p>
+Phir laga...
+<strong>normal kyun? 😂</strong>
+</p>
+
+<p>
+Isliye ye poori website bana di. ❤️
+</p>
+
+<button onclick="next(5)">
+But Wait... 😏
+</button>
+
+</div>
+
+</div>
+
+
+<!-- 6 -->
+
+<div class="screen hidden" id="s6">
+
+<div class="card">
+
+<div class="emoji">💌</div>
+
+<h1>Ek Chhota Sa Letter ❤️</h1>
+
+<div class="line"></div>
+
+<p>
+Dear Didi,
+</p>
+
+<p>
+Life mein hum kitni bhi fights karein,
+kitni bhi nok-jhok ho,
+ek cheez kabhi change nahi hogi...
+</p>
+
+<h2>
+Tu meri Didi hai. ❤️
+</h2>
+
+<p>
+Aur ye bond mere liye hamesha special rahega.
+</p>
+
+<p>
+Thank you for always being there. 🫶
+</p>
+
+<button onclick="next(6)">
+Next... 🥹
+</button>
+
+</div>
+
+</div>
+
+
+<!-- 7 -->
+
+<div class="screen hidden" id="s7">
+
+<div class="card">
+
+<div class="emoji">🤝</div>
+
+<h1>Ek Promise...</h1>
+
+<p>
+Chahe life mein kitna bhi busy ho jaayein,
+</p>
+
+<p>
+chahe kitni bhi doori aa jaaye,
+</p>
+
+<h2>
+Brother-Sister Bond<br>
+Kabhi Break Nahi Hoga. ❤️
+</h2>
+
+<p>
+Deal? 🤝
+</p>
+
+<button onclick="next(7)">
+Deal! ❤️
+</button>
+
+</div>
+
+</div>
+
+
+<!-- 8 -->
+
+<div class="screen hidden" id="s8">
+
+<div class="card">
+
+<div class="emoji">🪢</div>
+
+<h1>Rakhi Ka Real Meaning ❤️</h1>
+
+<p>
+Rakhi ek dhaaga zaroor hai...
+</p>
+
+<p>
+Lekin mere liye ye reminder hai ki
+<strong>meri ek amazing Didi hai.</strong> 🥹
+</p>
+
+<p>
+Aur haan...
+gift ke liye thank you bolne ki zarurat nahi 😂
+</p>
+
+<button onclick="next(8
